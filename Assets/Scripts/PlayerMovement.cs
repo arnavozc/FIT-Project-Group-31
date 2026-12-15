@@ -13,6 +13,8 @@ public class PlayerMovement : MonoBehaviour
     private float verticalVelocity;
     private float currentSpeed;
 
+    public float CurrentSpeed => Mathf.Abs(currentSpeed);
+
     private void Awake()
     {
         controller = GetComponent<CharacterController>();

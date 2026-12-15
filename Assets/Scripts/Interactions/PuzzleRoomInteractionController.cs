@@ -17,14 +17,12 @@ public class PuzzleRoomInteractionController : MonoBehaviour
     private PuzzleRoomInteractionZone currentZone;
 
     private const string StartingNoteContent =
-        "THREE ROOMS\n\n" +
-        "Three rooms. Three names.\n\n" +
-        "The Night watches.\n\n" +
-        "The Buried remembers.\n\n" +
-        "The Watcher sees.\n\n" +
-        "Each room holds a mark.\n\n" +
-        "Find all three. Remember what you see.\n\n" +
-        "The order is hidden.";
+        "THREE MARKS\n\n" +
+        "Three symbols. One hidden order.\n\n" +
+        "The Moon is 5.\n\n" +
+        "The Triangle is 3.\n\n" +
+        "The Eye is 2.\n\n" +
+        "Remember the order.";
 
     private void Start()
     {

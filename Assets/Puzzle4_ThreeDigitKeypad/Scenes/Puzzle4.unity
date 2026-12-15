@@ -1351,7 +1351,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6986398b4fc533e4f808dac95cc11fc7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Puzzle4KeypadManager
-  correctCode: 010000000200000003000000i
+  correctCode: 050000000300000002000000i
   digitDisplays:
   - {fileID: 1837018296}
   - {fileID: 722752871}
