@@ -5,13 +5,24 @@ namespace HorrorEscape.Puzzle3
 {
     public class WatcherPrimitiveSceneRig : MonoBehaviour
     {
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void EnsurePrimitiveRigOnPuzzle3()
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void RegisterSceneLoader()
         {
-            if (SceneManager.GetActiveScene().name != "Puzzle3") return;
-            if (FindFirstObjectByType<WatcherFrequencyManager>() != null) return;
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+        private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (scene.name != "Puzzle3")
+                return;
+
+            Debug.Log("Puzzle3 loaded! Creating Watcher puzzle.");
+
+            if (FindFirstObjectByType<WatcherFrequencyManager>() != null)
+                return;
 
             GameObject rigObj = new GameObject("Puzzle3_RuntimePrimitiveRig");
+
             rigObj.AddComponent<WatcherPrimitiveSceneRig>().BuildPrimitives();
         }
 

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 namespace HorrorEscape.Puzzle2
 {
@@ -35,6 +36,21 @@ namespace HorrorEscape.Puzzle2
         private void Start()
         {
             UpdateIndicatorVisuals(false);
+
+            // Stop the scale pans from blocking clicks on weights.
+            if (leftPanVisual != null)
+            {
+                Collider leftCollider = leftPanVisual.GetComponent<Collider>();
+                if (leftCollider != null)
+                    leftCollider.enabled = false;
+            }
+
+            if (rightPanVisual != null)
+            {
+                Collider rightCollider = rightPanVisual.GetComponent<Collider>();
+                if (rightCollider != null)
+                    rightCollider.enabled = false;
+            }
         }
 
         private void Update()
@@ -56,6 +72,7 @@ namespace HorrorEscape.Puzzle2
                 leftPanVisual.position = leftPanAnchor.position;
                 leftPanVisual.rotation = Quaternion.identity;
             }
+
             if (rightPanVisual != null && rightPanAnchor != null)
             {
                 rightPanVisual.position = rightPanAnchor.position;
@@ -96,13 +113,24 @@ namespace HorrorEscape.Puzzle2
         private void CompletePuzzle()
         {
             isSolved = true;
+
             UpdateIndicatorVisuals(true);
+
             if (audioSource != null && solveChimeClip != null)
             {
                 audioSource.PlayOneShot(solveChimeClip);
             }
+
             Debug.Log("[Puzzle2 - The Buried] Scales balanced! Puzzle Solved.");
+
+            // Mark Puzzle2 as completed.
+            PuzzleProgress.CompletePuzzle("P2");
+
+            // Trigger any configured completion events.
             onPuzzleSolved?.Invoke();
+
+            // Return to the main scene.
+            SceneManager.LoadScene("SampleScene");
         }
 
         private void UpdateIndicatorVisuals(bool solved)

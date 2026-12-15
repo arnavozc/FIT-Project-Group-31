@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 namespace HorrorEscape.Puzzle3
 {
@@ -142,18 +143,32 @@ namespace HorrorEscape.Puzzle3
             }
         }
 
+        
         private void CompletePuzzle()
         {
             isSolved = true;
             currentFrequency = targetFrequency;
+
             UpdateEyeFeedback(1f);
+
             if (eyePupilTransform != null)
             {
-                eyePupilTransform.localPosition = new Vector3(0f, 0f, -0.55f);
+                eyePupilTransform.localPosition =
+                    new Vector3(0f, 0f, -0.55f);
             }
-            Debug.Log("[Puzzle3 - The Watcher] Frequency synchronized! Puzzle Solved.");
+
+            Debug.Log("[Puzzle3 - The Watcher] Puzzle Solved!");
+
+            // Record P1 as completed
+            PuzzleProgress.CompletePuzzle("P1");
+
+            // Trigger any existing puzzle completion events
             onPuzzleSolved?.Invoke();
+
+            // Return to the main escape room
+            SceneManager.LoadScene("SampleScene");
         }
+
 
         private void OnAudioFilterRead(float[] data, int channels)
         {

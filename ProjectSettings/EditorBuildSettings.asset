@@ -8,6 +8,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Puzzle3_TheWatcher/Scenes/Puzzle3.unity
+    guid: e0afb6fbfba047d29eb7b51c1c5c4d39
+  - enabled: 1
+    path: Assets/Puzzle2_TheBuried/Scenes/Puzzle2.unity
+    guid: e0edcf5dc486458285b0739a23329d19
+  - enabled: 1
+    path: Assets/Puzzle4_ThreeDigitKeypad/Scenes/Puzzle4.unity
+    guid: 8fc38119431ef3a448bba184417fa6e3
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

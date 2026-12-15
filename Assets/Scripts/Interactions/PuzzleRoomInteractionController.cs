@@ -30,6 +30,13 @@ public class PuzzleRoomInteractionController : MonoBehaviour
     {
         Time.timeScale = 1f;
 
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+        if (player != null)
+        {
+            PuzzleProgress.RestorePlayer(player.transform);
+        }
+
         if (prompt == null || promptText == null ||
             startingNotePanel == null || startingNoteText == null ||
             closeStartingNoteButton == null || gameOverPanel == null ||
@@ -100,13 +107,43 @@ public class PuzzleRoomInteractionController : MonoBehaviour
 
             Debug.Log("Starting note opened.");
         }
+        
         else if (zone.interactionId == "ROOM_ENTRANCE")
         {
             Debug.Log("Interacted with room: " + zone.roomId);
 
-            // Room interactions will be connected to their puzzles later.
-            // Exploring P1, P2 and P3 should NOT cause Game Over.
+            // Don't allow entry into completed puzzles
+            if (PuzzleProgress.IsCompleted(zone.roomId))
+            {
+                Debug.Log("This puzzle has already been completed!");
+                return;
+            }
+
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+            if (player == null)
+            {
+                Debug.LogError("Player not found!");
+                return;
+            }
+
+            // Remember where the player was standing
+            PuzzleProgress.RememberPlayer(player.transform);
+
+            if (zone.roomId == "P1")
+            {
+                SceneManager.LoadScene("Puzzle3");
+            }
+            else if (zone.roomId == "P2")
+            {
+                SceneManager.LoadScene("Puzzle2");
+            }
+            else if (zone.roomId == "P3")
+            {
+                SceneManager.LoadScene("Puzzle4");
+            }
         }
+
     }
 
     private void CloseStartingNote()

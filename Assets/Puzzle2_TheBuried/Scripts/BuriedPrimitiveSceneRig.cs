@@ -5,11 +5,22 @@ namespace HorrorEscape.Puzzle2
 {
     public class BuriedPrimitiveSceneRig : MonoBehaviour
     {
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void EnsurePrimitiveRigOnPuzzle2()
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void RegisterSceneLoader()
         {
-            if (SceneManager.GetActiveScene().name != "Puzzle2") return;
-            if (FindFirstObjectByType<BuriedScaleManager>() != null) return;
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            SceneManager.sceneLoaded += OnSceneLoaded;
+        }
+
+        private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            if (scene.name != "Puzzle2")
+                return;
+
+            Debug.Log("Puzzle2 loaded! Creating Buried scale puzzle.");
+
+            if (FindFirstObjectByType<BuriedScaleManager>() != null)
+                return;
 
             GameObject rigObj = new GameObject("Puzzle2_RuntimePrimitiveRig");
             rigObj.AddComponent<BuriedPrimitiveSceneRig>().BuildPrimitives();
@@ -86,24 +97,26 @@ namespace HorrorEscape.Puzzle2
             manager.coreIndicatorLight = coreLight;
 
             GameObject beamPivot = new GameObject("ScaleBeamPivot");
-            beamPivot.transform.SetParent(scaleRoot.transform);
-            beamPivot.transform.position = new Vector3(0f, 2.15f, 0f);
+            beamPivot.transform.SetParent(scaleRoot.transform, false);
+            beamPivot.transform.localPosition = new Vector3(0f, 1.25f, 0f);
             manager.beamPivot = beamPivot.transform;
 
             GameObject beam = GameObject.CreatePrimitive(PrimitiveType.Cube);
             beam.name = "PrimitiveScaleBeam";
-            beam.transform.SetParent(beamPivot.transform);
+            beam.transform.SetParent(beamPivot.transform, false);
+            beam.transform.localPosition = Vector3.zero;
+            beam.transform.localRotation = Quaternion.identity;
             beam.transform.localScale = new Vector3(4.2f, 0.14f, 0.22f);
             beam.GetComponent<Renderer>().sharedMaterial = ironMat;
 
             GameObject leftAnchor = new GameObject("LeftPanAnchor");
-            leftAnchor.transform.SetParent(beamPivot.transform);
-            leftAnchor.transform.localPosition = new Vector3(-1.95f, -0.75f, 0f);
+            leftAnchor.transform.SetParent(beamPivot.transform, false);
+            leftAnchor.transform.localPosition = new Vector3(-1.95f, 0.15f, 0f);
             manager.leftPanAnchor = leftAnchor.transform;
 
             GameObject rightAnchor = new GameObject("RightPanAnchor");
-            rightAnchor.transform.SetParent(beamPivot.transform);
-            rightAnchor.transform.localPosition = new Vector3(1.95f, -0.75f, 0f);
+            rightAnchor.transform.SetParent(beamPivot.transform, false);
+            rightAnchor.transform.localPosition = new Vector3(1.95f, 0.15f, 0f);
             manager.rightPanAnchor = rightAnchor.transform;
 
             GameObject leftPan = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
