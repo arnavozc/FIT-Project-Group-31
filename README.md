@@ -17,4 +17,4 @@ Three rooms hide three different puzzles. Explore each room, solve its puzzle, a
 
 ## Project Report
 
-[Download the project report (PDF)](https://drive.google.com/file/d/1ZQ69IKfTDm0EZBy9bpgI9ZrmH1azsBUQ/view?usp=sharing)
+[Download the project report (PDF)](https://drive.google.com/file/d/1j8Yta8ylUiZo-ZMUuuZ3A4w2_l2ifGvO/view?usp=sharing)
